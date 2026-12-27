@@ -1,0 +1,86 @@
+:root {
+  --deep: #06324f;
+  --water: #0a7c9a;
+  --mint: #bdf0e4;
+  --sand: #ffe3a3;
+  --clay: #a63d2f;
+  --leaf: #1f6b45;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font: 1.35rem/1.7 "Atkinson Hyperlegible", sans-serif;
+  color: var(--deep);
+  background: #f3fbfc;
+}
+h1, h2 { font-family: "Fraunces", serif; line-height: 1.1; }
+h1 { font-size: clamp(3.2rem, 11vw, 8rem); color: var(--sand); }
+h2 { font-size: clamp(2.2rem, 6vw, 4rem); margin-bottom: 1rem; }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 90vh;
+  padding: 12vh 8vw 30vh;
+  background: var(--deep);
+  color: var(--mint);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+}
+.author { color: #fff; font-weight: 700; }
+.button {
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+  margin-top: 1.5rem;
+  padding: .8rem 1.8rem;
+  background: var(--sand);
+  color: var(--deep);
+  border-radius: 2rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+.button:hover, .button:focus { background: #fff; }
+
+.water { position: absolute; inset: auto 0 0; height: 25vh; }
+.wave {
+  position: absolute;
+  left: 50%;
+  width: 250vw;
+  height: 250vw;
+  margin-left: -125vw;
+  top: 40%;
+  border-radius: 43%;
+  animation: spin 14s linear infinite;
+}
+.back { background: rgba(10, 124, 154, .6); }
+.front { background: rgba(32, 178, 170, .55); top: 55%; animation-duration: 9s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+section { padding: 5rem 8vw; }
+section p, section ul { max-width: 40rem; }
+.about h2 { color: var(--water); }
+.data { background: var(--mint); }
+.data h2 { color: var(--leaf); }
+.data ul { list-style: none; }
+.data li { padding: .6rem 0; border-bottom: 2px solid var(--water); }
+.results h2 { color: var(--water); }
+.map { background: var(--sand); }
+.map h2, .limits h2 { color: var(--clay); }
+img { max-width: 100%; height: auto; }
+#chart { width: 100%; max-width: 60rem; }
+#chart path {
+  fill: none;
+  stroke: var(--water);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 3s ease forwards;
+}
+#chart text { font-size: 18px; fill: var(--deep); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+footer { padding: 2rem; text-align: center; background: var(--deep); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wave, #chart path { animation: none; }
+  #chart path { stroke-dashoffset: 0; }
+}
