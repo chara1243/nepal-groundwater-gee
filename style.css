@@ -84,3 +84,16 @@ footer { padding: 2rem; text-align: center; background: var(--deep); color: #fff
   .wave, #chart path { animation: none; }
   #chart path { stroke-dashoffset: 0; }
 }
+.annual svg { width: 100%; max-width: 60rem; margin-bottom: 3rem; }
+.annual text { font-size: 18px; fill: var(--deep); }
+.annual rect {
+  transform-box: fill-box;
+  animation: grow 1.2s ease both;
+}
+.annual rect.up { transform-origin: bottom; }
+.annual rect.down { transform-origin: top; }
+@keyframes grow { from { transform: scaleY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .annual rect { animation: none; }
+}
