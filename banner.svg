@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220">
+  <rect width="900" height="220" fill="#06324f"/>
+  <path fill="#0a7c9a" d="M0 160 Q112 130 225 160 T450 160 T675 160 T900 160 T1125 160 V220 H0Z">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-450 0" dur="6s" repeatCount="indefinite"/>
+  </path>
+  <path fill="#0a7c9a" d="M900 160 Q1012 130 1125 160 T1350 160 V220 H900Z">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-450 0" dur="6s" repeatCount="indefinite"/>
+  </path>
+  <text x="450" y="85" text-anchor="middle" font-family="Georgia, serif" font-size="60" fill="#ffe3a3">Jal Bhandar Nepal</text>
+  <text x="450" y="125" text-anchor="middle" font-family="Arial" font-size="24" fill="#bdf0e4">Groundwater from space | Charan Bhattarai</text>
+</svg>
