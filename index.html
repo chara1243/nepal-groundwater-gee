@@ -12,7 +12,6 @@
     <h1>Jal Bhandar Nepal</h1>
     <p>Watching Nepal’s water underground from space, 2004–2024</p>
     <p class="author">By Charan Bhattarai</p>
-    <a class="button" href="https://github.com/chara1243/nepal-groundwater-gee">View the code</a>
     <div class="water" aria-hidden="true">
       <div class="wave back"></div>
       <div class="wave front"></div>
@@ -20,33 +19,21 @@
   </header>
 
   <main>
-    <section class="about">
-      <h2>What this project asks</h2>
-      <p>How has modelled groundwater storage changed across Nepal, and how does it relate to rainfall, temperature, vegetation and land use?</p>
+    <section>
+      <h2>Explore the data</h2>
+      <div class="controls">
+        <label>View <select id="mode">
+          <option value="month">Monthly</option>
+          <option value="year">Yearly average</option>
+        </select></label>
+        <label>From <select id="from"></select></label>
+        <label>To <select id="to"></select></label>
+        <label>Open a CSV <input type="file" id="file" accept=".csv"></label>
+      </div>
+      <p id="status">Loading data…</p>
+      <div id="charts"></div>
     </section>
 
-    <section class="data">
-      <h2>Data used</h2>
-      <ul>
-        <li><b>GLDAS 2.2</b> groundwater storage</li>
-        <li><b>CHIRPS</b> rainfall</li>
-        <li><b>MODIS</b> evapotranspiration, temperature and NDVI</li>
-        <li><b>SRTM</b> elevation</li>
-        <li><b>ESA WorldCover</b> cropland</li>
-      </ul>
-    </section>
-
-    <section class="results">
-      <h2>Groundwater anomaly</h2>
-      <p id="status">Add your exported CSV to the data folder to see the chart.</p>
-          <section class="annual">
-      <h2>Yearly groundwater anomaly (mm)</h2>
-      <svg id="gwsYear" viewBox="0 0 800 300" role="img" aria-label="Yearly groundwater anomaly in millimetres"></svg>
-
-      <h2>Yearly land surface temperature anomaly (°C)</h2>
-      <svg id="lstYear" viewBox="0 0 800 300" role="img" aria-label="Yearly land surface temperature anomaly in degrees Celsius"></svg>
-    </section>
-      
     <section class="map">
       <h2>Trend map</h2>
       <img src="images/trend-map.png" alt="Map of groundwater storage trend in Nepal">
@@ -54,11 +41,14 @@
 
     <section class="limits">
       <h2>Limitations</h2>
-      <p>These are model estimates at about 27 km resolution, not well measurements. They may miss local pumping.</p>
+      <p>These are model estimates at about 27 km resolution, not well measurements.</p>
     </section>
   </main>
 
   <footer>© 2026 Charan Bhattarai</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
