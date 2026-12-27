@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jal Bhandar Nepal | Charan Bhattarai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Jal Bhandar Nepal</h1>
+    <p>Watching Nepal’s water underground from space, 2004–2024</p>
+    <p class="author">By Charan Bhattarai</p>
+    <a class="button" href="https://github.com/chara1243/nepal-groundwater-gee">View the code</a>
+    <div class="water" aria-hidden="true">
+      <div class="wave back"></div>
+      <div class="wave front"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="about">
+      <h2>What this project asks</h2>
+      <p>How has modelled groundwater storage changed across Nepal, and how does it relate to rainfall, temperature, vegetation and land use?</p>
+    </section>
+
+    <section class="data">
+      <h2>Data used</h2>
+      <ul>
+        <li><b>GLDAS 2.2</b> groundwater storage</li>
+        <li><b>CHIRPS</b> rainfall</li>
+        <li><b>MODIS</b> evapotranspiration, temperature and NDVI</li>
+        <li><b>SRTM</b> elevation</li>
+        <li><b>ESA WorldCover</b> cropland</li>
+      </ul>
+    </section>
+
+    <section class="results">
+      <h2>Groundwater anomaly</h2>
+      <p id="status">Add your exported CSV to the data folder to see the chart.</p>
+      <svg id="chart" viewBox="0 0 800 300" role="img" aria-label="Monthly groundwater anomaly in millimetres"></svg>
+    </section>
+
+    <section class="map">
+      <h2>Trend map</h2>
+      <img src="images/trend-map.png" alt="Map of groundwater storage trend in Nepal">
+    </section>
+
+    <section class="limits">
+      <h2>Limitations</h2>
+      <p>These are model estimates at about 27 km resolution, not well measurements. They may miss local pumping.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 Charan Bhattarai</footer>
+  <script src="script.js"></script>
+</body>
+</html>
