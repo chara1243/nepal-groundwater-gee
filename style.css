@@ -97,3 +97,8 @@ footer { padding: 2rem; text-align: center; background: var(--deep); color: #fff
 @media (prefers-reduced-motion: reduce) {
   .annual rect { animation: none; }
 }
+
+.controls { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1rem; }
+select, input { font: inherit; padding: .3rem; }
+h3 { font-size: 1.8rem; margin-top: 2.5rem; }
+.chart-box { position: relative; height: 380px; max-width: 70rem; }
