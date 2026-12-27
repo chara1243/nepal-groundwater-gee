@@ -102,10 +102,17 @@ $('file').addEventListener('change', e => {
   if (e.target.files[0]) e.target.files[0].text().then(load);
 });
 
-fetch('data/Nepal_monthly_series.csv')
-  .then(res => {
-    if (!res.ok) throw new Error('File not found at data/Nepal_monthly_series.csv (error ' + res.status + ').');
-    return res.text();
-  })
-  .then(load)
-  .catch(err => fail(err.message + ' You can also open the CSV with the button above.'));
+async function findCSV() {
+  const paths = [
+    'data/Nepal_monthly_series.csv',
+    'Nepal_monthly_series.csv',
+    'Data/Nepal_monthly_series.csv'
+  ];
+  for (const path of paths) {
+    const res = await fetch(path, { cache: 'no-store' });
+    if (res.ok) return load(await res.text());
+  }
+  fail('CSV not found. Check its name and folder, or use "Open a CSV" above.');
+}
+
+findCSV().catch(err => fail('Could not load the chart: ' + err.message));
